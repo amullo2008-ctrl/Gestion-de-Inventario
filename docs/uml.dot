@@ -1,0 +1,30 @@
+digraph UML {
+  graph [rankdir=TB, nodesep=0.6, ranksep=0.8, fontname="Helvetica", bgcolor="white"];
+  node [shape=record, fontname="Helvetica", fontsize=10, style=filled, fillcolor=white];
+  edge [fontname="Helvetica", fontsize=9];
+
+  Producto [label="{«abstract»\nProducto|- codigo : String\l- nombre : String\l- cantidad : int\l- precio : double\l|+ getCodigo() : String\l+ getNombre() : String\l+ getCantidad() : int\l+ getPrecio() : double\l+ getCostoTotal() : double\l+ retirarStock(unidades : int) : void\l+ calcularValorInventario(hoy : LocalDate) : double \{abstract\}\l+ getTipo() : TipoProducto \{abstract\}\l+ getDetalle() : String \{abstract\}\l}"];
+
+  ProductoPerecedero [label="{ProductoPerecedero|+ DIAS_ALERTA : int = 7\l+ FACTOR_DESCUENTO : double = 0.5\l- fechaVencimiento : LocalDate\l|+ diasParaVencer(hoy : LocalDate) : long\l+ estaVencido(hoy : LocalDate) : boolean\l+ estaPorVencer(hoy : LocalDate) : boolean\l+ calcularValorInventario(hoy : LocalDate) : double\l}"];
+
+  ProductoNoPerecedero [label="{ProductoNoPerecedero|- ubicacionBodega : String\l|+ getUbicacionBodega() : String\l+ calcularValorInventario(hoy : LocalDate) : double\l}"];
+
+  TipoProducto [label="{«enumeration»\nTipoProducto|PERECEDERO\lNO_PERECEDERO\l}"];
+
+  Inventario [label="{Inventario|- capacidadMaxima : int\l- presupuestoMaximo : double\l- fechaActual : LocalDate\l|+ registrarProducto(tipo, nombre, cantidad, precio, extra) : Producto\l+ retirarStock(codigo, cantidad) : Producto\l+ calcularValorTotal() : double\l+ productosPorVencer() : List\<ProductoPerecedero\>\l+ buscarPorCodigo(codigo : String) : Producto\l+ listar() : List\<Producto\>\l}"];
+
+  ValidacionException [label="{ValidacionException|+ ValidacionException(mensaje : String)\l}"];
+  Exception [label="{Exception}"];
+
+  Main [label="{Main|+ main(args : String[]) : void\l}"];
+  EjecutorPruebas [label="{EjecutorPruebas|+ main(args : String[]) : void\l}"];
+
+  ProductoPerecedero -> Producto [arrowhead=empty];
+  ProductoNoPerecedero -> Producto [arrowhead=empty];
+  ValidacionException -> Exception [arrowhead=empty];
+  Inventario -> Producto [dir=both, arrowtail=diamond, arrowhead=none, label="productos 0..*"];
+  Producto -> TipoProducto [style=dashed, arrowhead=vee, label="usa"];
+  Inventario -> ValidacionException [style=dashed, arrowhead=vee, label="lanza"];
+  Main -> Inventario [style=dashed, arrowhead=vee, label="usa"];
+  EjecutorPruebas -> Inventario [style=dashed, arrowhead=vee, label="usa"];
+}

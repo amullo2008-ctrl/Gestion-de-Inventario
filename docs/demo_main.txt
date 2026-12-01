@@ -1,0 +1,65 @@
+
+===== INVENTARIO (fecha: 2026-11-30) =====
+1. Registrar producto
+2. Listar productos
+3. Retirar stock
+4. Productos por vencer
+5. Valor total del inventario
+0. Salir
+Opcion: Tipo (1=Perecedero, 2=No perecedero): Nombre: Cantidad: Precio unitario: Fecha de vencimiento (AAAA-MM-DD): Producto registrado con codigo P001.
+
+===== INVENTARIO (fecha: 2026-11-30) =====
+1. Registrar producto
+2. Listar productos
+3. Retirar stock
+4. Productos por vencer
+5. Valor total del inventario
+0. Salir
+Opcion: Tipo (1=Perecedero, 2=No perecedero): Nombre: Cantidad: Precio unitario: Ubicacion en bodega: Producto registrado con codigo P002.
+
+===== INVENTARIO (fecha: 2026-11-30) =====
+1. Registrar producto
+2. Listar productos
+3. Retirar stock
+4. Productos por vencer
+5. Valor total del inventario
+0. Salir
+Opcion: P001 | Leche            | PERECEDERO    | cant:   20 | precio:    1.20 | vence: 2026-12-04
+P002 | Tornillo         | NO_PERECEDERO | cant:  100 | precio:    0.50 | ubicacion: Estante A1
+Unidades: 120/500 | Inversion: 74.00/1000.00 USD
+
+===== INVENTARIO (fecha: 2026-11-30) =====
+1. Registrar producto
+2. Listar productos
+3. Retirar stock
+4. Productos por vencer
+5. Valor total del inventario
+0. Salir
+Opcion: P001 Leche vence en 4 dias (2026-12-04)
+
+===== INVENTARIO (fecha: 2026-11-30) =====
+1. Registrar producto
+2. Listar productos
+3. Retirar stock
+4. Productos por vencer
+5. Valor total del inventario
+0. Salir
+Opcion: Valor total: 62.00 USD
+
+===== INVENTARIO (fecha: 2026-11-30) =====
+1. Registrar producto
+2. Listar productos
+3. Retirar stock
+4. Productos por vencer
+5. Valor total del inventario
+0. Salir
+Opcion: Codigo del producto: Cantidad a retirar: ERROR: Stock insuficiente: disponible 20, solicitado 150.
+
+===== INVENTARIO (fecha: 2026-11-30) =====
+1. Registrar producto
+2. Listar productos
+3. Retirar stock
+4. Productos por vencer
+5. Valor total del inventario
+0. Salir
+Opcion: Hasta luego.

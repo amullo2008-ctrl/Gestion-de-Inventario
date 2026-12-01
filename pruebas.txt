@@ -1,0 +1,54 @@
+Inventario de prueba: capacidad 200 unidades, presupuesto 500.00 USD, fecha 2026-11-30
+
+=== CP1 | RF1 | Validacion de registro de producto (campos vacios) ===
+Entrada : Nombre: "Tornillo", Cantidad: (vacio), Precio: "0.50"
+Esperado: ERROR: La cantidad es obligatoria.
+Obtenido: ERROR: La cantidad es obligatoria.
+Estado  : APROBADO
+
+=== CP2 | RF1 | Registro de producto no perecedero ===
+Entrada : Nombre: "Tornillo", Cantidad: 100, Precio: 0.50, Ubicacion: "Estante A1"
+Esperado: OK: Producto registrado con codigo P001.
+Obtenido: OK: Producto registrado con codigo P001.
+Estado  : APROBADO
+
+=== CP3 | RF1 | Registro de producto perecedero ===
+Entrada : Nombre: "Leche", Cantidad: 20, Precio: 1.20, Vence: 2026-12-04
+Esperado: OK: Producto registrado con codigo P002.
+Obtenido: OK: Producto registrado con codigo P002.
+Estado  : APROBADO
+
+=== CP4 | RF1 | Rechazo de perecedero con fecha vencida ===
+Entrada : Nombre: "Yogurt", Cantidad: 10, Precio: 0.80, Vence: 2026-11-01
+Esperado: ERROR: La fecha de vencimiento no puede ser anterior a la fecha actual.
+Obtenido: ERROR: La fecha de vencimiento no puede ser anterior a la fecha actual.
+Estado  : APROBADO
+
+=== CP5 | RF1 | Restriccion de capacidad de bodega ===
+Entrada : Nombre: "Clavo", Cantidad: 100, Precio: 0.10, Ubicacion: "Estante B2" (ya hay 120 de 200 unidades)
+Esperado: ERROR: Capacidad de bodega excedida: espacio disponible 80 unidades.
+Obtenido: ERROR: Capacidad de bodega excedida: espacio disponible 80 unidades.
+Estado  : APROBADO
+
+=== CP6 | RF2 | Retiro de stock mayor al disponible ===
+Entrada : Codigo: "P001", Cantidad a retirar: 150 (stock actual: 100)
+Esperado: ERROR: Stock insuficiente: disponible 100, solicitado 150.
+Obtenido: ERROR: Stock insuficiente: disponible 100, solicitado 150.
+Estado  : APROBADO
+
+=== CP7 | RF3 | Valor total del inventario (polimorfismo) ===
+Entrada : Inventario: Tornillo 100 x 0.50 (no perecedero) y Leche 20 x 1.20 (vence en 4 dias)
+Esperado: OK: Valor total: 62.00 USD
+Obtenido: OK: Valor total: 62.00 USD
+Estado  : APROBADO
+
+=== CP8 | RF4 | Alerta de productos por vencer ===
+Entrada : Fecha actual: 2026-11-30; umbral de alerta: 7 dias
+Esperado: OK: P002 Leche vence en 4 dias (2026-12-04)
+Obtenido: OK: P002 Leche vence en 4 dias (2026-12-04)
+Estado  : APROBADO
+
+RESUMEN: 8 de 8 casos aprobados
+Listado final:
+  P001 | Tornillo         | NO_PERECEDERO | cant:  100 | precio:    0.50 | ubicacion: Estante A1
+  P002 | Leche            | PERECEDERO    | cant:   20 | precio:    1.20 | vence: 2026-12-04
